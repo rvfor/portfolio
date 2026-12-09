@@ -379,6 +379,23 @@ footer {
   font-size: 0.85rem;
   border-top: 1px solid var(--border);
 }
+.project-preview {
+  aspect-ratio: 16 / 9;      /* фиксирует пропорции блока */
+  overflow: hidden;
+  background: #1a1a2e;       /* запасной фон, пока грузится картинка */
+}
+
+.project-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;         /* заполняет блок без искажения пропорций */
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-preview img {
+  transform: scale(1.05);    /* лёгкий зум при наведении */
+}
+
 
 @media (max-width: 768px) {
   .contact-grid {
